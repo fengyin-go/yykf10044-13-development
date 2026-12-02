@@ -6,6 +6,14 @@
         <p class="page-desc">{{ meta.desc }}</p>
       </div>
       <div class="page-actions">
+        <RouterLink
+          v-if="meta.key === 'root'"
+          :to="{ name: 'root-handoff' }"
+          class="btn handoff-entry"
+          data-testid="goto-root-handoff"
+        >
+          批组根检交接（分株联 / 换桩恢复）→
+        </RouterLink>
         <button class="btn primary" data-testid="open-create" type="button" @click="openCreate">
           登记{{ meta.entity }}
         </button>
@@ -192,3 +200,18 @@ async function reload() {
 
 onMounted(reload)
 </script>
+
+<style scoped>
+.handoff-entry {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  background: #175849;
+  border-color: #175849;
+  color: #fff;
+  font-weight: 600;
+}
+.handoff-entry:hover {
+  background: #0f4438;
+}
+</style>
